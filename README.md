@@ -1,50 +1,140 @@
-# Welcome to your Expo app 👋
+# 🔐 React Native Sumsub KYC Integration
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Integração completa do Sumsub KYC (Know Your Customer) para aplicativos React Native usando Expo.
 
-## Get started
+## 📋 Pré-requisitos
 
-1. Install dependencies
+- Node.js 18+ instalado
+- Expo CLI instalado globalmente (`npm install -g expo-cli`)
+- Conta no Sumsub com credenciais de API
+- Android Studio (para Android) ou Xcode (para iOS)
 
-   ```bash
-   npm install
-   ```
+## 🚀 Instalação
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. **Clone o repositório:**
 ```bash
-npm run reset-project
+git clone <seu-repositorio>
+cd poc
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. **Instale as dependências:**
+```bash
+npm install
+```
 
-## Learn more
+3. **Configure as variáveis de ambiente:**
+```bash
+cp .env.example .env
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+4. **Edite o arquivo `.env` com suas credenciais do Sumsub:**
+```env
+SUMSUB_APP_TOKEN=seu-app-token-aqui
+SUMSUB_SECRET_KEY=sua-secret-key-aqui
+SUMSUB_LEVEL_NAME=basic-kyc-poc
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+> ⚠️ **Importante:** Nunca compartilhe seu arquivo `.env` ou faça commit dele no Git. Ele já está no `.gitignore`.
 
-## Join the community
+## 🏃 Como Executar
 
-Join our community of developers creating universal apps.
+### 1. Preparar o projeto (primeira vez):
+```bash
+npx expo prebuild
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2. Iniciar o backend:
+```bash
+npm run backend
+```
+
+O backend estará rodando em `http://localhost:3000`
+
+### 3. Iniciar o app (em outro terminal):
+
+**Android:**
+```bash
+npm run android
+```
+
+**iOS:**
+```bash
+npm run ios
+```
+
+## 📱 Funcionalidades
+
+- ✅ Integração nativa com Sumsub Mobile SDK
+- ✅ Customização de tema (cores, fontes, border radius)
+- ✅ Suporte a múltiplos idiomas
+- ✅ Geração automática de access tokens
+- ✅ Backend Node.js para comunicação segura com API Sumsub
+
+## 🎨 Customização
+
+As customizações do tema estão em `config/sumsub-theme.config.ts`:
+
+- **Cores dos botões:** `#523D8F` (roxo)
+- **Texto dos botões:** Branco
+- **Border radius:** 100% (totalmente arredondado)
+- **Fonte:** Rubik (configurada automaticamente)
+
+## 📁 Estrutura do Projeto
+
+```
+poc/
+├── app/                    # Telas do app (Expo Router)
+├── backend/                # Servidor Node.js/Express
+│   └── server.js          # API para gerar tokens Sumsub
+├── config/                 # Configurações
+│   └── sumsub-theme.config.ts
+├── services/               # Serviços do app
+│   └── sumsub.service.ts  # Integração com Sumsub SDK
+├── assets/                 # Recursos (fontes, imagens)
+└── .env                    # Variáveis de ambiente (não commitado)
+```
+
+## 🔧 Variáveis de Ambiente
+
+| Variável | Descrição | Obrigatória |
+|----------|-----------|-------------|
+| `SUMSUB_APP_TOKEN` | Token de aplicação do Sumsub | ✅ Sim |
+| `SUMSUB_SECRET_KEY` | Chave secreta para assinatura HMAC | ✅ Sim |
+| `SUMSUB_BASE_URL` | URL base da API (padrão: https://api.sumsub.com) | ❌ Não |
+| `SUMSUB_LEVEL_NAME` | Nome do nível de verificação (padrão: basic-kyc-poc) | ❌ Não |
+| `PORT` | Porta do backend (padrão: 3000) | ❌ Não |
+
+## 📚 Documentação
+
+- [Documentação do Sumsub](https://docs.sumsub.com/)
+- [Sumsub React Native Module](https://docs.sumsub.com/docs/react-native-module)
+- [SDK Customization](https://docs.sumsub.com/docs/sdk-customization)
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.
+
+## 📄 Licença
+
+Este projeto é open source e está disponível sob a licença MIT.
+
+## ⚠️ Avisos
+
+- **Nunca** faça commit do arquivo `.env` no Git
+- Mantenha suas credenciais do Sumsub seguras
+- Use variáveis de ambiente em produção
+- O backend deve estar rodando para o app funcionar
+
+## 🆘 Troubleshooting
+
+### Backend não inicia
+- Verifique se as variáveis `SUMSUB_APP_TOKEN` e `SUMSUB_SECRET_KEY` estão definidas no `.env`
+- Verifique se a porta 3000 está disponível
+
+### SDK não carrega
+- Execute `npx expo prebuild` antes de rodar o app
+- Verifique se o backend está rodando
+
+### Erro de autenticação
+- Verifique se as credenciais do Sumsub estão corretas
+- Confirme que o `SUMSUB_LEVEL_NAME` corresponde ao nível configurado no painel do Sumsub
