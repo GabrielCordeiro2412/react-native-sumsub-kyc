@@ -46,6 +46,12 @@ export const appTheme = {
             primaryButtonContentDisabled: "#999999",
             contentStrong: "#000000",
             contentNeutral: "#666666",
+            secondaryButtonBackground: "transparent",
+            secondaryButtonBackgroundHighlighted: "#E8E8E8",
+            secondaryButtonBackgroundDisabled: "transparent",
+            secondaryButtonContent: "#523D8F",
+            secondaryButtonContentHighlighted: "#523D8F",
+            secondaryButtonContentDisabled: "#999999",
         },
         metrics: {
             buttonHeight: 70,
